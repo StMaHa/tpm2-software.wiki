@@ -1,23 +1,25 @@
 # Welcome to the tpm2-software wiki!
 
 ## Change TPM SPI frequency
+In case of the TPM module is connected via wires to the Raspberry Pi, it might be necessary to reduce the SPI frequency.
 
-Install device tree compile
+### Install device tree compile
 ```shell
 pi@rpi:~ $ sudo apt install device-tree-compiler
 ```
 
-Get Linux kernel:
+### Get Linux kernel
+Get actual Linux kernel
 ```shell
-pi@rpi:~ $ git clone --depth=1 --branch <branch> https://github.com/raspberrypi/linux
+pi@rpi:~ $ git clone --depth=1 https://github.com/raspberrypi/linux
 ```
 
-Get actual Linux kernel:
+Get latest released Linux kernel
 ```shell
 pi@rpi:~ $ git clone --depth=1 --branch rpi-5.10.y https://github.com/raspberrypi/linux
 ```
 
-Edit device tree overlay of TPM driver to change SPI frequency to 10MHz:
+### Edit and build device tree overlay of TPM driver to change SPI frequency to 10MHz
 ```shell
 pi@rpi:~ $ cd linux/arch/arm/boot/dts/overlays/
 pi@rpi:~ $ nano tpm-slb9670-overlay.dts # spi-max-frequency = <10000000>;
